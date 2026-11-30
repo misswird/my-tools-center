@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="My Tools Center：十个实用工具，统一入口，网页内直接使用。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>My Tools Center - 个人工具中心</title>
+<script>try{if(localStorage.getItem('mtc_theme')==='light')document.documentElement.classList.add('light-preload')}catch(e){}</script>
+</head>
+<body>
+<header><div class="top"><div><div class="logo">MY <span>TOOLS</span> CENTER</div><small class="muted">个人综合工具中心</small></div><div class="top-actions"><span class="muted" id="today"></span><button class="btn small" id="favoriteToggle" type="button">☆ 收藏当前工具</button><button class="btn small" id="backupExport" type="button">导出备份</button><button class="btn small" id="backupImport" type="button">恢复备份</button><input id="backupFile" type="file" accept="application/json,.json" hidden><button class="btn small" id="themeBtn" type="button">☀ / ☾</button></div></div></header><div class="layout"><aside class="sidebar"><nav class="nav" id="nav"><button type="button" data-page="index" class="active" onclick="showPage('index')">🏠 仪表盘</button>
+<button type="button" data-page="clock" onclick="showPage('clock')">🕒 世界时钟</button>
+<button type="button" data-page="currency" onclick="showPage('currency')">💱 汇率计算</button>
+<button type="button" data-page="network" onclick="showPage('network')">🌐 网络检测</button>
+<button type="button" data-page="qr" onclick="showPage('qr')">▦ 二维码生成</button>
+<button type="button" data-page="security" onclick="showPage('security')">🔐 安全工具</button>
+<button type="button" data-page="devtools" onclick="showPage('devtools')">⌨️ 开发者工具</button>
+<button type="button" data-page="finance" onclick="showPage('finance')">💰 财务记账</button>
+<button type="button" data-page="links" onclick="showPage('links')">🔖 网址导航</button>
+<button type="button" data-page="esim" onclick="showPage('esim')">📱 eSIM 管理</button>
+<button type="button" data-page="vps-cost" onclick="showPage('vps-cost')">💻 VPS 成本</button></nav></aside><main>
+<section class="page active" id="index">
+<section class="hero">
+<h1>欢迎使用个人工具中心</h1>
+<p>10 个实用工具，统一入口，一次部署。</p>
+<div class="field"><label for="searchTools">搜索工具</label><input id="searchTools" type="search" placeholder="搜索工具，例如：时钟、IP、二维码..." autocomplete="off"></div>
+</section>
+
+<section class="tool" id="weatherSection">
+<h2>🌤️ 天气</h2>
+<p class="desc">实时天气，数据来源：Open-Meteo（限流时自动切换备用接口）。</p>
+<div class="row">
+<div class="field"><label for="weatherCity">城市</label><select id="weatherCity">
+<option value="39.90,116.41">北京</option>
+<option value="31.23,121.47">上海</option>
+<option value="22.32,114.17">香港</option>
+<option value="1.35,103.82" selected>新加坡</option>
+<option value="35.68,139.69">东京</option>
+<option value="51.50,-0.12">伦敦</option>
+<option value="40.71,-74.01">纽约</option>
+<option value="-33.87,151.21">悉尼</option>
+</select></div>
+<button class="btn" id="geoBtn" type="button">📍 使用我的位置</button>
+<button class="btn" id="weatherRefresh" type="button">刷新</button>
+</div>
+<div class="result" id="weatherResult">正在加载天气……</div>
+</section>
+
+<div class="grid" id="toolGrid">
+<a class="card" data-tool="index" data-search="仪表盘 首页 总览 天气 时钟" href="#index" onclick="showPage('index');return false;" style="color:inherit;text-decoration:none"><div class="ico">🏠</div><h3>仪表盘</h3><p>工具总览、天气、时钟与倒计时</p></a>
+<a class="card" data-tool="clock" data-search="世界时钟 时间 城市 时区" href="#clock" onclick="showPage('clock');return false;" style="color:inherit;text-decoration:none"><div class="ico">🕒</div><h3>世界时钟</h3><p>全球城市时间与时区换算</p></a>
+<a class="card" data-tool="currency" data-search="汇率 货币 美元 欧元 日元 换算" href="#currency" onclick="showPage('currency');return false;" style="color:inherit;text-decoration:none"><div class="ico">💱</div><h3>汇率计算</h3><p>多种货币参考汇率换算</p></a>
+<a class="card" data-tool="network" data-search="IP 网络 IPv4 IPv6 检测 归属地" href="#network" onclick="showPage('network');return false;" style="color:inherit;text-decoration:none"><div class="ico">🌐</div><h3>网络检测</h3><p>公网 IP 与地区信息查询</p></a>
+<a class="card" data-tool="qr" data-search="二维码 QR 扫码 生成" href="#qr" onclick="showPage('qr');return false;" style="color:inherit;text-decoration:none"><div class="ico">▦</div><h3>二维码生成</h3><p>网址与文本二维码生成</p></a>
+<a class="card" data-tool="security" data-search="密码 安全 SHA 哈希 加密 随机" href="#security" onclick="showPage('security');return false;" style="color:inherit;text-decoration:none"><div class="ico">🔐</div><h3>安全工具</h3><p>随机密码与 SHA-256 哈希</p></a>
+<a class="card" data-tool="devtools" data-search="开发者 JSON Base64 UUID 编码 格式化" href="#devtools" onclick="showPage('devtools');return false;" style="color:inherit;text-decoration:none"><div class="ico">⌨️</div><h3>开发者工具</h3><p>JSON、Base64、UUID</p></a>
+<a class="card" data-tool="finance" data-search="财务 记账 收入 支出 账本 结余" href="#finance" onclick="showPage('finance');return false;" style="color:inherit;text-decoration:none"><div class="ico">💰</div><h3>财务记账</h3><p>收支记录与结余统计</p></a>
+<a class="card" data-tool="links" data-search="网址 导航 收藏 网站 书签" href="#links" onclick="showPage('links');return false;" style="color:inherit;text-decoration:none"><div class="ico">🔖</div><h3>网址导航</h3><p>常用网站收藏管理</p></a>
+<a class="card" data-tool="esim" data-search="eSIM 手机 卡号 激活码 流量 运营商" href="#esim" onclick="showPage('esim');return false;" style="color:inherit;text-decoration:none"><div class="ico">📱</div><h3>eSIM 管理</h3><p>号码、运营商与激活信息整理</p></a>
+<a class="card" data-tool="vps-cost" data-search="VPS 服务器 成本 流量 云主机 配置" href="#vps-cost" onclick="showPage('vps-cost');return false;" style="color:inherit;text-decoration:none"><div class="ico">💻</div><h3>VPS 成本</h3><p>服务器配置与月度成本估算</p></a>
+</div>
+<p id="noSearch" class="muted hidden">没有找到匹配的工具。</p>
+
+<div class="grid" style="margin-top:14px">
+<section class="tool">
+<h2>🕒 世界时钟</h2>
+<p class="desc">自动处理当地时间、日期和夏令时，每秒刷新。</p>
+<div class="row">
+<div class="field"><label for="clockFormat">时间格式</label><select id="clockFormat"><option value="24">24 小时制</option><option value="12">12 小时制</option></select></div>
+<div class="field"><label for="clockAdd">添加城市</label><select id="clockAdd">
+<option value="Asia/Shanghai">北京</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Tokyo">东京</option><option value="Asia/Seoul">首尔</option><option value="Asia/Singapore">新加坡</option><option value="Asia/Bangkok">曼谷</option><option value="Asia/Dubai">迪拜</option><option value="Europe/London">伦敦</option><option value="Europe/Paris">巴黎</option><option value="Europe/Berlin">柏林</option><option value="Europe/Moscow">莫斯科</option><option value="America/New_York">纽约</option><option value="America/Chicago">芝加哥</option><option value="America/Los_Angeles">洛杉矶</option><option value="America/Toronto">多伦多</option><option value="Australia/Sydney">悉尼</option><option value="Pacific/Auckland">奥克兰</option><option value="Asia/Kolkata">新德里</option>
+</select></div>
+<button class="btn primary" id="clockAddBtn" type="button">添加城市</button>
+</div>
+<div id="clockList" class="list"></div>
+</section>
+
+<section class="tool">
+<h2>📅 今天</h2>
+<p class="desc">当前日期与本地时间。</p>
+<div class="big" id="dateFull">—</div>
+<p><span id="dateWeek">—</span> · <span id="dateLong" class="muted">—</span></p>
+<p>当前本地时间：<strong id="localTime">--:--:--</strong></p>
+</section>
+
+<section class="tool">
+<h2>⏳ 倒计时</h2>
+<p class="desc">记录重要日子，剩余天数自动计算。</p>
+<div class="row">
+<div class="field"><label for="cdTitle">标题</label><input id="cdTitle" placeholder="例如：春节、项目上线"></div>
+<div class="field"><label for="cdDate">目标日期</label><input id="cdDate" type="date"></div>
+<button class="btn primary" id="cdAddBtn" type="button">添加</button>
+</div>
+<div id="cdList" class="list"></div>
+</section>
+
+<section class="tool">
+<h2>🔖 快捷网址</h2>
+<p class="desc">网址导航的前 6 条收藏。</p>
+<div id="quickLinks" class="list"></div>
+<p><a href="#links" onclick="showPage('links');return false;" id="linksManageLink">管理网址导航 →</a></p>
+</section>
+
+<section class="tool">
+<h2>💻 系统信息</h2>
+<p class="desc">仅读取本机浏览器信息，不上传。</p>
+<table class="data"><tbody>
+<tr><th>浏览器</th><td id="sysUA" style="overflow-wrap:anywhere">—</td></tr>
+<tr><th>平台</th><td id="sysPlatform">—</td></tr>
+<tr><th>语言</th><td id="sysLang">—</td></tr>
+<tr><th>屏幕分辨率</th><td id="sysScreen">—</td></tr>
+<tr><th>设备像素比</th><td id="sysDpr">—</td></tr>
+<tr><th>本地时区</th><td id="sysTZ">—</td></tr>
+<tr><th>网络状态</th><td id="sysOnline">—</td></tr>
+<tr><th>本地时间</th><td id="sysTime">--:--:--</td></tr>
+</tbody></table>
+</section>
+</div>
+
+<section class="tool" id="favoriteTools"><h2>我的收藏</h2><p class="muted">常用工具收藏。</p></section>
+<section class="tool" id="recentUsage"><h2>最近使用</h2><p class="muted">使用工具后会显示在这里。</p></section>
+</section>
+
+<section class="page" id="clock">
+<section class="tool">
+<h1>世界时钟</h1>
+<p class="muted">全球城市时间与时区换算，自动处理夏令时，每秒刷新。与仪表盘共用同一组城市，添加或删除会同步。</p>
+<div class="row">
+<div class="field"><label for="clockFormat2">时间格式</label><select id="clockFormat2"><option value="24">24 小时制</option><option value="12">12 小时制</option></select></div>
+<div class="field"><label for="clockAdd2">添加城市</label><select id="clockAdd2">
+<option value="Asia/Shanghai">北京</option><option value="Asia/Hong_Kong">香港</option><option value="Asia/Tokyo">东京</option><option value="Asia/Seoul">首尔</option><option value="Asia/Singapore">新加坡</option><option value="Asia/Bangkok">曼谷</option><option value="Asia/Dubai">迪拜</option><option value="Europe/London">伦敦</option><option value="Europe/Paris">巴黎</option><option value="Europe/Berlin">柏林</option><option value="Europe/Moscow">莫斯科</option><option value="America/New_York">纽约</option><option value="America/Chicago">芝加哥</option><option value="America/Los_Angeles">洛杉矶</option><option value="America/Toronto">多伦多</option><option value="Australia/Sydney">悉尼</option><option value="Pacific/Auckland">奥克兰</option><option value="Asia/Kolkata">新德里</option>
+</select></div>
+<button class="btn primary" id="clockAddBtn2" type="button">添加城市</button>
+</div>
+<div id="clockList2" class="list"></div>
+</section>
+</section>
+
+<section class="page" id="currency">
+<section class="tool">
+<h1>汇率计算器</h1>
+<p class="muted">法币汇率来源：Frankfurter；加密货币价格来源：CoinGecko（免费接口，无需密钥）。涉及加密货币时以美元（USD）为桥进行换算。</p>
+<div class="row">
+<div class="field"><label for="fxAmount">金额</label><input id="fxAmount" type="number" inputmode="decimal" min="0" step="any" value="100" placeholder="请输入金额"></div>
+<div class="field"><label for="fxFrom">原币种</label><select id="fxFrom"></select></div>
+<div class="field"><label for="fxSwap">&nbsp;</label><button class="btn" id="fxSwap" type="button" title="交换币种">⇄</button></div>
+<div class="field"><label for="fxTo">目标币种</label><select id="fxTo"></select></div>
+<div class="field"><label for="fxConvert">&nbsp;</label><button class="btn primary" id="fxConvert" type="button">换算</button></div>
+</div>
+<div class="result" id="fxResult"><div class="big" id="fxBig">正在换算…</div><div class="muted" id="fxMeta"></div></div>
+<p class="muted hidden" id="fxError"></p>
+</section>
+
+<section class="tool">
+<h2>自定义汇率</h2>
+<p class="muted">设置后，换算该币种对时优先使用自定义汇率，并在结果处标注“使用自定义汇率”。</p>
+<div class="row">
+<div class="field"><label for="customFrom">原币种</label><select id="customFrom"></select></div>
+<div class="field"><label for="customTo">目标币种</label><select id="customTo"></select></div>
+<div class="field"><label for="customRate">汇率（1 原币种 = ? 目标币种）</label><input id="customRate" type="number" inputmode="decimal" min="0" step="any" placeholder="例如 7.2"></div>
+<div class="field"><label for="customSave">&nbsp;</label><button class="btn primary" id="customSave" type="button">保存自定义汇率</button></div>
+</div>
+<div class="list" id="customList"></div>
+</section>
+
+<section class="tool">
+<h2>换算历史</h2>
+<p class="muted">只保留最新 20 条记录。</p>
+<div class="row"><button class="btn danger small" id="clearHistory" type="button">清空全部历史</button></div>
+<div class="list" id="historyList"></div>
+</section>
+
+</section>
+
+<section class="page" id="network">
+<section class="tool">
+<h1>IP与网络检测</h1>
+<p class="muted">点击“开始检测”后依次执行：公网 IP、地理位置、DNS 查询、浏览器信息、连通性测试。各步骤相互独立，某一步失败不会阻塞其他步骤。</p>
+<div class="row"><button class="btn primary" id="startBtn" type="button">开始检测</button><span class="muted" id="netStatus"></span></div>
+</section>
+
+<section class="tool">
+<h2>1. 公网 IP</h2>
+<div class="list" id="ipResult"><p class="muted">尚未检测。</p></div>
+</section>
+
+<section class="tool">
+<h2>2. 地理位置</h2>
+<p class="muted">根据 IPv4 地址查询（来源：ipapi.co）。</p>
+<div class="list" id="geoResult"><p class="muted">尚未检测。</p></div>
+</section>
+
+<section class="tool">
+<h2>3. DNS 查询</h2>
+<div class="row">
+<div class="field"><label for="dnsDomain">域名</label><input id="dnsDomain" type="text" value="example.com" placeholder="例如 example.com"></div>
+<div class="field"><label for="dnsType">记录类型</label><select id="dnsType"><option value="A">A</option><option value="AAAA">AAAA</option><option value="MX">MX</option></select></div>
+<div class="field"><label for="dnsBtn">&nbsp;</label><button class="btn" id="dnsBtn" type="button">查询 DNS</button></div>
+</div>
+<div id="dnsResult"><p class="muted">尚未查询。</p></div>
+</section>
+
+<section class="tool">
+<h2>4. 浏览器信息</h2>
+<div class="list" id="browserResult"><p class="muted">尚未检测。</p></div>
+</section>
+
+<section class="tool">
+<h2>5. 连通性测试</h2>
+<p class="muted">对 3 个端点测延迟（fetch，mode: no-cors），超时 10 秒。</p>
+<div class="list" id="pingResult"><p class="muted">尚未检测。</p></div>
+<p class="muted" id="pingSummary"></p>
+</section>
+
+</section>
+
+<section class="page" id="qr">
+<h1>二维码生成中心</h1>
+<p class="muted">生成文本、Wi-Fi、eSIM 与联系方式二维码，全部在本地浏览器完成，不上传数据。</p>
+
+<div class="tool">
+  <div class="field">
+    <label for="qrType">二维码类型</label>
+    <select id="qrType">
+      <option value="text">文本 / 网址</option>
+      <option value="wifi">Wi-Fi</option>
+      <option value="esim">eSIM 激活码</option>
+      <option value="contact">联系方式</option>
+    </select>
+  </div>
+
+  <div id="typeText">
+    <div class="field">
+      <label for="textInput">文本 / 网址</label>
+      <textarea id="textInput" rows="3" placeholder="输入文本或网址，例如 https://example.com"></textarea>
+    </div>
+  </div>
+
+  <div id="typeWifi" hidden>
+    <div class="field">
+      <label for="wifiSsid">Wi-Fi 名称（SSID）</label>
+      <input id="wifiSsid" type="text" placeholder="输入 Wi-Fi 名称">
+    </div>
+    <div class="field">
+      <label for="wifiPass">Wi-Fi 密码</label>
+      <input id="wifiPass" type="text" placeholder="输入 Wi-Fi 密码，无密码时留空">
+    </div>
+    <div class="field">
+      <label for="wifiEnc">加密方式</label>
+      <select id="wifiEnc">
+        <option value="WPA">WPA / WPA2</option>
+        <option value="WEP">WEP</option>
+        <option value="nopass">无密码（nopass）</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="typeEsim" hidden>
+    <div class="field">
+      <label for="esimInput">eSIM 激活码（LPA）</label>
+      <input id="esimInput" type="text" placeholder="例如 LPA:1$sm-v4-...">
+    </div>
+    <p class="muted">在手机相机中扫描即可添加 eSIM。</p>
+  </div>
+
+  <div id="typeContact" hidden>
+    <div class="field">
+      <label for="contactName">姓名</label>
+      <input id="contactName" type="text" placeholder="输入姓名">
+    </div>
+    <div class="field">
+      <label for="contactTel">电话</label>
+      <input id="contactTel" type="tel" placeholder="输入电话号码">
+    </div>
+    <div class="field">
+      <label for="contactEmail">邮箱</label>
+      <input id="contactEmail" type="email" placeholder="输入邮箱地址">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="colorDark">前景色</label>
+      <input id="colorDark" type="color" value="#000000">
+    </div>
+    <div class="field">
+      <label for="colorLight">背景色</label>
+      <input id="colorLight" type="color" value="#ffffff">
+    </div>
+    <div class="field">
+      <label for="qrSize">尺寸</label>
+      <select id="qrSize">
+        <option value="128">128 × 128</option>
+        <option value="220" selected>220 × 220</option>
+        <option value="320">320 × 320</option>
+        <option value="512">512 × 512</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qrEc">纠错级别</label>
+      <select id="qrEc">
+        <option value="L">L（低，约 7%）</option>
+        <option value="M" selected>M（中，约 15%）</option>
+        <option value="Q">Q（较高，约 25%）</option>
+        <option value="H">H（高，约 30%）</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn primary" id="genBtn" type="button">生成二维码</button>
+    <button class="btn" id="dlBtn" type="button">下载 PNG</button>
+    <button class="btn" id="qrCopyBtn" type="button">复制内容</button>
+  </div>
+
+  <div class="result">
+    <div id="qrcode"></div>
+    <p class="muted" id="qrHint">点击“生成二维码”后在此显示。</p>
+  </div>
+
+  <div class="result">
+    <div><strong>当前内容</strong></div>
+    <div id="currentContent" class="muted">尚未生成</div>
+  </div>
+</div>
+
+</section>
+
+<section class="page" id="security">
+<h1>密码与安全工具箱</h1>
+<p class="muted">所有计算均在本地浏览器完成，不上传服务器。</p>
+
+<div class="tool">
+  <h2>随机密码生成</h2>
+  <div class="row">
+    <div class="field">
+      <label for="pwdLen">密码长度（8–128）</label>
+      <input id="pwdLen" type="number" min="8" max="128" value="20">
+    </div>
+  </div>
+  <div class="row">
+    <label><input id="setUpper" type="checkbox" checked> 大写字母 A–Z</label>
+    <label><input id="setLower" type="checkbox" checked> 小写字母 a–z</label>
+    <label><input id="setDigit" type="checkbox" checked> 数字 0–9</label>
+    <label><input id="setSymbol" type="checkbox" checked> 符号</label>
+  </div>
+  <div class="row">
+    <label><input id="excludeAmbiguous" type="checkbox"> 排除易混淆字符（0 O 1 l I）</label>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="genPwdBtn" type="button">生成随机密码</button>
+    <button class="btn" id="copyPwdBtn" type="button">复制密码</button>
+  </div>
+  <div class="result big" id="pwdResult">点击“生成随机密码”</div>
+</div>
+
+<div class="tool">
+  <h2>密码强度评估</h2>
+  <div class="field">
+    <label for="strengthInput">输入密码（实时评估，仅在本地计算）</label>
+    <input id="strengthInput" type="password" placeholder="输入要评估的密码" autocomplete="off">
+  </div>
+  <div class="meter"><span id="meterFill" style="width:0%;background:#e5484d"></span></div>
+  <div class="list">
+    <div class="item"><span class="muted">熵值</span><span id="entropyVal">—</span></div>
+    <div class="item"><span class="muted">评分（0–5 分）</span><span id="scoreVal">—</span></div>
+    <div class="item"><span class="muted">在线猜测破解时间（1e10 次/秒）</span><span id="crackOnline">—</span></div>
+    <div class="item"><span class="muted">离线猜测破解时间（1e14 次/秒）</span><span id="crackOffline">—</span></div>
+  </div>
+</div>
+
+<div class="tool">
+  <h2>哈希计算</h2>
+  <div class="field">
+    <label for="hashInput">输入文本</label>
+    <textarea id="hashInput" rows="3" placeholder="输入要计算哈希的文本"></textarea>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="hashAlgo">算法</label>
+      <select id="hashAlgo">
+        <option value="SHA-1">SHA-1</option>
+        <option value="SHA-256" selected>SHA-256</option>
+        <option value="SHA-512">SHA-512</option>
+        <option value="MD5">MD5</option>
+      </select>
+    </div>
+    <button class="btn primary" id="calcHashBtn" type="button">计算哈希</button>
+    <button class="btn" id="copyHashBtn" type="button">复制结果</button>
+  </div>
+  <p class="muted" id="hashNote" hidden>当前浏览器不支持加密计算（crypto.subtle 不可用，可能处于非安全上下文），SHA-1 / SHA-256 / SHA-512 无法计算，MD5 仍可使用。</p>
+  <div class="result" id="hashResult">尚未计算</div>
+</div>
+
+<div class="tool">
+  <h2>文本编解码</h2>
+  <div class="field">
+    <label for="codecInput">输入文本</label>
+    <textarea id="codecInput" rows="3" placeholder="输入要编解码的文本，支持中文"></textarea>
+  </div>
+  <div class="row">
+    <button class="btn" id="b64EncBtn" type="button">Base64 编码</button>
+    <button class="btn" id="b64DecBtn" type="button">Base64 解码</button>
+    <button class="btn" id="urlEncBtn" type="button">URL 编码</button>
+    <button class="btn" id="urlDecBtn" type="button">URL 解码</button>
+  </div>
+  <div class="row">
+    <button class="btn" id="hexEncBtn" type="button">Hex 编码</button>
+    <button class="btn" id="hexDecBtn" type="button">Hex 解码</button>
+    <button class="btn" id="uniEncBtn" type="button">Unicode 转义编码</button>
+    <button class="btn" id="uniDecBtn" type="button">Unicode 转义解码</button>
+  </div>
+  <div class="result" id="codecResult">尚未操作</div>
+  <div class="row">
+    <button class="btn" id="copyCodecBtn" type="button">复制结果</button>
+    <button class="btn" id="applyCodecBtn" type="button">将结果写回输入框</button>
+  </div>
+  <p class="muted">所有计算均在本地浏览器完成，不上传服务器。</p>
+</div>
+
+</section>
+
+<section class="page" id="devtools">
+<h1>程序员在线工具箱</h1>
+<p class="muted">JSON、Base64、URL、UUID、正则、文本比较、时间戳与 JWT 解码，全部在本地计算。</p>
+
+<section class="tool">
+<h2>JSON 格式化 / 压缩 / 校验</h2>
+<div class="field"><label for="jsonInput">JSON 输入</label><textarea id="jsonInput" rows="8" placeholder='例如：{"name":"Ella","age":18}'>{"name":"Ella","age":18}</textarea></div>
+<div class="row"><button class="btn primary" id="jsonFormatBtn" type="button">格式化</button><button class="btn" id="jsonMinifyBtn" type="button">压缩</button><button class="btn" id="jsonCopyBtn" type="button">复制结果</button></div>
+<div class="field"><label for="jsonOutput">结果</label><textarea id="jsonOutput" rows="8" readonly placeholder="格式化或压缩后的 JSON 将显示在这里"></textarea></div>
+<div class="result" id="jsonError"></div>
+</section>
+
+<section class="tool">
+<h2>Base64 编解码（支持中文等 Unicode）</h2>
+<div class="field"><label for="b64Input">输入</label><textarea id="b64Input" rows="4" placeholder="输入要编码的文本，或要解码的 Base64 字符串">你好，世界</textarea></div>
+<div class="row"><button class="btn primary" id="b64EncodeBtn" type="button">编码</button><button class="btn" id="b64DecodeBtn" type="button">解码</button><button class="btn" id="b64CopyBtn" type="button">复制结果</button></div>
+<div class="field"><label for="b64Output">结果</label><textarea id="b64Output" rows="4" readonly placeholder="结果将显示在这里"></textarea></div>
+<div class="result" id="b64Error"></div>
+</section>
+
+<section class="tool">
+<h2>URL 编解码</h2>
+<div class="field"><label for="urlInput">输入</label><textarea id="urlInput" rows="3" placeholder="输入 URL 或要编码的文本">https://example.com/搜索?q=你好</textarea></div>
+<div class="row"><button class="btn primary" id="urlEncodeBtn" type="button">编码（encodeURIComponent）</button><button class="btn" id="urlDecodeBtn" type="button">解码（decodeURIComponent）</button></div>
+<div class="row"><button class="btn" id="urlEncodeFullBtn" type="button">完整 URL 编码（encodeURI）</button><button class="btn" id="urlDecodeFullBtn" type="button">完整 URL 解码（decodeURI）</button><button class="btn" id="urlCopyBtn" type="button">复制结果</button></div>
+<div class="field"><label for="urlOutput">结果</label><textarea id="urlOutput" rows="3" readonly placeholder="结果将显示在这里"></textarea></div>
+<div class="result" id="urlError"></div>
+</section>
+
+<section class="tool">
+<h2>UUID v4 生成</h2>
+<div class="row"><div class="field"><label for="uuidCount">生成数量（1–20）</label><input id="uuidCount" type="number" min="1" max="20" value="1"></div><button class="btn primary" id="uuidBtn" type="button">生成</button><button class="btn" id="uuidCopyBtn" type="button">复制全部</button></div>
+<div class="result"><div class="list" id="uuidList"></div></div>
+</section>
+
+<section class="tool">
+<h2>正则测试</h2>
+<div class="row"><div class="field"><label for="rePattern">正则表达式（不含两侧斜杠）</label><input id="rePattern" type="text" value="\d+" placeholder="例如：\d+"></div></div>
+<div class="row"><label><input type="checkbox" id="reFlagG" checked> g 全局</label><label><input type="checkbox" id="reFlagI"> i 忽略大小写</label><label><input type="checkbox" id="reFlagM"> m 多行</label><label><input type="checkbox" id="reFlagS"> s 点号匹配换行</label><label><input type="checkbox" id="reFlagU"> u Unicode</label><button class="btn primary" id="reBtn" type="button">执行测试</button></div>
+<div class="field"><label for="reText">测试文本</label><textarea id="reText" rows="4" placeholder="输入要测试的文本">订单 123，电话 4567，金额 89 元</textarea></div>
+<div class="result" id="reResult"></div>
+</section>
+
+<section class="tool">
+<h2>文本比较（行级 diff）</h2>
+<div class="row"><div class="field"><label for="diffLeft">左侧文本</label><textarea id="diffLeft" rows="6" placeholder="输入左侧文本">第一行
+第二行
+第三行</textarea></div><div class="field"><label for="diffRight">右侧文本</label><textarea id="diffRight" rows="6" placeholder="输入右侧文本">第一行
+第二行已修改
+第四行</textarea></div></div>
+<div class="row"><button class="btn primary" id="diffBtn" type="button">比较</button></div>
+<div class="result" id="diffStats"></div>
+<div class="result"><div class="list" id="diffResult"></div></div>
+</section>
+
+<section class="tool">
+<h2>时间戳转换</h2>
+<div class="row"><div class="field"><label for="tsInput">Unix 时间戳</label><input id="tsInput" type="number" value="1793000000" placeholder="例如：1793000000"></div><div class="field"><label for="tsUnit">单位</label><select id="tsUnit"><option value="s">秒</option><option value="ms">毫秒</option></select></div><button class="btn primary" id="tsToDateBtn" type="button">转为本地时间</button></div>
+<div class="row"><div class="field"><label for="dtInput">本地日期时间</label><input id="dtInput" type="datetime-local"></div><button class="btn" id="dtToTsBtn" type="button">转为时间戳</button><button class="btn" id="tsNowBtn" type="button">当前时间戳</button></div>
+<div class="result" id="tsResult"></div>
+</section>
+
+<section class="tool">
+<h2>JWT 解码（不验签）</h2>
+<div class="field"><label for="jwtInput">JWT Token</label><textarea id="jwtInput" rows="3" placeholder="输入形如 xxx.yyy.zzz 的 JWT">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkVsbGEiLCJpYXQiOjE1MTYyMzkwMjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</textarea></div>
+<div class="row"><button class="btn primary" id="jwtBtn" type="button">解码</button></div>
+<p class="muted">仅解码展示 header 与 payload，不做签名验证；签名部分只显示前 12 个字符。</p>
+<div class="result" id="jwtResult"></div>
+</section>
+
+</section>
+
+<section class="page" id="finance">
+<h1>个人财务记账</h1>
+<p class="muted">记录收入与支出，按币种分别汇总，不把不同币种直接相加。数据只保存在本机浏览器（localStorage）。</p>
+
+<section class="tool">
+<h2>记一笔</h2>
+<div class="row">
+<div class="field"><label for="fType">类型</label><select id="fType"><option value="income">收入</option><option value="expense">支出</option></select></div>
+<div class="field"><label for="fAmount">金额</label><input id="fAmount" type="number" min="0" step="0.01" placeholder="例如 100.00" inputmode="decimal"></div>
+<div class="field"><label for="fCurrency">币种</label><select id="fCurrency"><option value="CNY">CNY 人民币</option><option value="USD">USD 美元</option><option value="EUR">EUR 欧元</option><option value="USDT">USDT 泰达币</option></select></div>
+<div class="field"><label for="fDate">日期</label><input id="fDate" type="date"></div>
+</div>
+<div class="field"><label for="fNote">分类 / 备注</label><input id="fNote" type="text" maxlength="100" placeholder="例如：餐饮、工资、交通"></div>
+<div class="row">
+<button class="btn primary" id="fAddBtn" type="button">添加记录</button>
+<button class="btn" id="fExportBtn" type="button">导出 CSV</button>
+<button class="btn danger" id="fClearBtn" type="button">清空全部</button>
+</div>
+</section>
+
+<section class="tool">
+<h2>统计</h2>
+<div id="fStats"><p class="muted">暂无数据。</p></div>
+</section>
+
+<section class="tool">
+<h2>月度统计</h2>
+<table class="data" id="fMonthlyTable">
+<thead><tr><th>月份</th><th>币种</th><th>收入</th><th>支出</th><th>结余</th></tr></thead>
+<tbody id="fMonthlyBody"><tr><td colspan="5" class="muted">暂无数据。</td></tr></tbody>
+</table>
+<p class="muted">按月份倒序排列；收入、支出、结余只在同一币种内计算。</p>
+</section>
+
+<section class="tool">
+<h2>资产变化图表</h2>
+<div class="row">
+<div class="field"><label for="fChartCurrency">图表币种</label><select id="fChartCurrency"><option value="CNY">CNY 人民币</option><option value="USD">USD 美元</option><option value="EUR">EUR 欧元</option><option value="USDT">USDT 泰达币</option></select></div>
+<span class="muted">展示最近 6 个月每月收入 vs 支出（所选币种）。</span>
+</div>
+<div class="chart-wrap"><canvas id="fChart" width="640" height="300" aria-label="最近 6 个月每月收入与支出柱状图"></canvas></div>
+<p class="muted" id="fChartEmpty" style="display:none">暂无数据</p>
+<p class="muted"><span style="color:#2e8b57">■</span> 收入　<span style="color:#d33">■</span> 支出</p>
+</section>
+
+<section class="tool">
+<h2>记录列表</h2>
+<div class="row">
+<div class="field"><label for="fSearch">按备注 / 分类关键词搜索</label><input id="fSearch" type="text" maxlength="100" placeholder="输入关键词筛选"></div>
+<div class="field"><label for="fFilterType">类型</label><select id="fFilterType"><option value="all">全部</option><option value="income">收入</option><option value="expense">支出</option></select></div>
+<div class="field"><label for="fFilterCurrency">币种</label><select id="fFilterCurrency"><option value="all">全部币种</option><option value="CNY">CNY</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="USDT">USDT</option></select></div>
+</div>
+<div class="list" id="fList"><p class="muted">暂无记录。</p></div>
+</section>
+
+</section>
+
+<section class="page" id="links">
+  <div class="tool">
+    <h1>网址导航中心</h1>
+    <p class="muted">常用网址统一收藏，按分类筛选、按名称或网址搜索。数据保存在当前浏览器本地。</p>
+    <form id="linkForm">
+      <div class="field"><label for="linkName">名称 *</label><input id="linkName" type="text" placeholder="例如：Cloudflare" autocomplete="off"></div>
+      <div class="field"><label for="linkUrl">网址 *</label><input id="linkUrl" type="text" placeholder="例如：https://dash.cloudflare.com/" autocomplete="off"></div>
+      <div class="field"><label for="linkCategory">分类</label><select id="linkCategory"><option value="VPS">VPS</option><option value="开发">开发</option><option value="云服务">云服务</option><option value="交易所">交易所</option><option value="资讯">资讯</option><option value="其他" selected>其他</option></select></div>
+      <div class="row">
+        <button class="btn primary" id="linksSaveBtn" type="submit">添加链接</button>
+        <button class="btn hidden" id="linksCancelEditBtn" type="button">取消编辑</button>
+      </div>
+    </form>
+  </div>
+  <div class="tool">
+    <div class="row">
+      <div class="field" style="flex:1"><label for="filterCategory">按分类筛选</label><select id="filterCategory"><option value="">全部分类</option><option value="VPS">VPS</option><option value="开发">开发</option><option value="云服务">云服务</option><option value="交易所">交易所</option><option value="资讯">资讯</option><option value="其他">其他</option></select></div>
+      <div class="field" style="flex:2"><label for="searchInput">搜索</label><input id="searchInput" type="search" placeholder="按名称或网址关键词搜索" autocomplete="off"></div>
+    </div>
+    <p class="muted" id="linkCount"></p>
+    <div class="list" id="linkList"></div>
+    <p class="muted hidden" id="linksEmptyTip">没有符合条件的链接，请先添加或调整筛选条件。</p>
+  </div>
+
+</section>
+
+<section class="page" id="esim">
+  <div class="tool">
+    <h1>eSIM 管理器</h1>
+    <p class="muted">数据保存在当前浏览器本地，请勿在公共电脑保存敏感激活码。</p>
+    <form id="simForm">
+      <div class="field"><label for="simName">备注名称 *</label><input id="simName" type="text" placeholder="例如：日本旅行卡" autocomplete="off"></div>
+      <div class="field"><label for="simNumber">电话号码</label><input id="simNumber" type="tel" placeholder="例如：+81 90-0000-0000" autocomplete="off"></div>
+      <div class="field"><label for="simCarrier">运营商 / 国家</label><input id="simCarrier" type="text" placeholder="例如：SoftBank / 日本" autocomplete="off"></div>
+      <div class="field"><label for="simCode">激活码 / LPA 信息 *</label><textarea id="simCode" rows="3" placeholder="例如：LPA:1$... 或激活码"></textarea></div>
+      <div class="row">
+        <div class="field" style="flex:1"><label for="simExpiry">到期日期</label><input id="simExpiry" type="date"></div>
+        <div class="field" style="flex:1"><label for="simTotalGB">套餐流量（GB）</label><input id="simTotalGB" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例如：10"></div>
+        <div class="field" style="flex:1"><label for="simRemainGB">剩余流量（GB）</label><input id="simRemainGB" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例如：3"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="esimSaveBtn" type="submit">添加 eSIM</button>
+        <button class="btn hidden" id="esimCancelEditBtn" type="button">取消编辑</button>
+      </div>
+    </form>
+  </div>
+  <div class="tool">
+    <h2>已保存的 eSIM</h2>
+    <p class="muted" id="simCount"></p>
+    <div class="list" id="simList"></div>
+    <p class="muted hidden" id="esimEmptyTip">暂无 eSIM，请先在上方添加。</p>
+    <div id="qrArea" class="hidden" style="margin-top:16px">
+      <h3 id="qrTitle">激活码二维码</h3>
+      <div id="qrBox" style="background:#fff;padding:12px;display:inline-block;border-radius:8px"></div>
+      <p class="muted" id="qrText" style="word-break:break-all"></p>
+      <button class="btn small" id="qrCloseBtn" type="button">关闭二维码</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="page" id="vps-cost">
+<div class="tool">
+<h1>VPS 成本计算器</h1>
+<p class="muted">添加多台 VPS，对比月租与单位成本。数据保存在本机浏览器（localStorage）。</p>
+<div class="row">
+<div class="field"><label for="vName">名称</label><input id="vName" type="text" placeholder="例如：香港 2核4G"></div>
+<div class="field"><label for="vRent">月租（美元）</label><input id="vRent" type="number" min="0" step="0.01" placeholder="例如：5"></div>
+<div class="field"><label for="vTraffic">流量（GB/月）</label><input id="vTraffic" type="number" min="0" step="1" placeholder="例如：1000"></div>
+<div class="field"><label for="vBw">带宽（Mbps）</label><input id="vBw" type="number" min="0" step="1" placeholder="例如：100"></div>
+<div class="field"><label for="vRegion">地区</label>
+<select id="vRegion"><option>香港</option><option>新加坡</option><option>东京</option><option>首尔</option><option>美国西海岸</option><option>美国东海岸</option><option>欧洲</option><option>其他</option></select></div>
+</div>
+<button class="btn primary" id="addBtn" type="button">添加 VPS</button>
+</div>
+<div class="tool">
+<h2>汇总</h2>
+<div class="row" id="summary"><span class="muted">暂无 VPS，请先添加。</span></div>
+</div>
+<div class="tool">
+<h2>我的 VPS</h2>
+<div class="list" id="vpsList"><p class="muted">暂无 VPS。</p></div>
+</div>
+<div class="tool">
+<h2>对比表（按月租升序）</h2>
+<table class="data"><thead><tr><th>名称</th><th>地区</th><th>月租</th><th>流量</th><th>带宽</th><th>每 GB</th><th>每 Mbps</th><th></th></tr></thead><tbody id="compareTable"><tr><td colspan="8" class="muted">暂无数据。</td></tr></tbody></table>
+</div>
+<div class="tool">
+<h2>流量成本估算（快捷计算）</h2>
+<p class="muted">费用 = 每月流量 × 每 GB 单价。</p>
+<div class="row">
+<div class="field"><label for="qTraffic">每月流量（GB）</label><input id="qTraffic" type="number" min="0" step="1" placeholder="例如：500"></div>
+<div class="field"><label for="qPrice">每 GB 单价（美元）</label><input id="qPrice" type="number" min="0" step="0.01" placeholder="例如：0.02"></div>
+</div>
+<button class="btn primary" id="calcBtn" type="button">计算预计费用</button>
+<div class="result" id="quickResult">输入流量与单价后点击计算。</div>
+</div>
+
+</section>
+
+</main></div><footer>MY TOOLS CENTER · 个人综合工具中心 · Cloudflare Pages · GitHub 多文件版</footer><div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/tools/dashboard.js"></script>
+<script src="assets/js/tools/currency.js"></script>
+<script src="assets/js/tools/network.js"></script>
+<script src="assets/js/tools/qrcode.js"></script>
+<script src="assets/js/tools/security.js"></script>
+<script src="assets/js/tools/developer.js"></script>
+<script src="assets/js/tools/finance.js"></script>
+<script src="assets/js/tools/bookmarks.js"></script>
+<script src="assets/js/tools/esim.js"></script>
+<script src="assets/js/tools/vps.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(e){console.warn('Service worker registration failed',e);});});}</script>
+</body>
+</html>
