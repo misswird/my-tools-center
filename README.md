@@ -101,17 +101,17 @@ npm run serve
 
 ### 4. 网络检测
 
-**作用**：检查公网 IPv4/IPv6、IPv4 归属地、DNS 记录、浏览器信息和常用端点连通性。
+**作用**：检查公网 IPv4/IPv6、IPv4 归属地、DNS 记录、浏览器信息、常用端点连通性，并集成 IPLeak 出口检测与 IPPure IP 纯净度检测。
 
-**操作**：点击“开始检测”依次执行五部分，某步失败不阻止其他步骤。DNS 默认查 `example.com` 的 A 记录；可输入域名或粘贴完整网址，页面提取域名；类型可选 A、AAAA、MX；只查 DNS 时点击“查询 DNS”。
+**操作**：点击“开始检测”依次执行六部分，某步失败不阻止其他步骤。DNS 默认查 `example.com` 的 A 记录；可输入域名或粘贴完整网址，页面提取域名；类型可选 A、AAAA、MX；只查 DNS 时点击“查询 DNS”。IPLeak 结果直接显示在本页，完整 DNS / WebRTC 泄露检测点按钮打开 IPLeak 官网（该站禁止嵌入）。IPPure 点击“加载 IPPure 检测”后在本页内嵌显示，也可打开官网及 DNS / WebRTC 泄露检测页。
 
 **输入**：DNS 域名和记录类型；其余无需输入。
 
-**输出**：公网 IPv4/IPv6（无 IPv6 时明确显示，不把 IPv4 误标为 IPv6）；国家、城市、地区、组织/ISP、ASN、时区、经纬度；DNS 值和 TTL，并区分 NXDOMAIN、服务器错误、无记录和网络失败；浏览器信息；Cloudflare、Google、GitHub 粗略延迟。连通性用 `no-cors`，只能判断大致可达，不能确认 HTTP 状态码。
+**输出**：公网 IPv4/IPv6（无 IPv6 时明确显示，不把 IPv4 误标为 IPv6）；国家、城市、地区、组织/ISP、ASN、时区、经纬度；DNS 值和 TTL，并区分 NXDOMAIN、服务器错误、无记录和网络失败；浏览器信息；Cloudflare、Google、GitHub 粗略延迟；IPLeak 出口 IP、ISP、ASN、归属地、时区；IPPure 内嵌页显示 IP 纯净度、风险系数、原生 / 机房 IP 等结果。连通性用 `no-cors`，只能判断大致可达，不能确认 HTTP 状态码。
 
 **保存**：不保存，结果只在当前页面。
 
-**外部 API**：公网 IP 用 ipify；归属地先 ipapi.co、失败改 ipwho.is，会发送检测到的公网 IPv4；DNS 先 Google DNS-over-HTTPS、失败改 Cloudflare DNS-over-HTTPS，会发送查询域名；连通性请求 Cloudflare、Google、GitHub。
+**外部 API**：公网 IP 用 ipify；归属地先 ipapi.co、失败改 ipwho.is，会发送检测到的公网 IPv4；DNS 先 Google DNS-over-HTTPS、失败改 Cloudflare DNS-over-HTTPS，会发送查询域名；连通性请求 Cloudflare、Google、GitHub；IPLeak 调用 `https://ipleak.net/json/` 显示出口信息；IPPure 因接口未开放跨域调用，使用 `https://ippure.com/` 页面内嵌加载，检测由 IPPure 页面完成。
 
 ### 5. 二维码生成
 

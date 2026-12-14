@@ -407,7 +407,7 @@ mark{background:rgba(118,163,255,.35);color:var(--text);border-radius:3px;paddin
 <section class="page" id="network">
 <section class="tool">
 <h1>IP与网络检测</h1>
-<p class="muted">点击“开始检测”后依次执行：公网 IP、地理位置、DNS 查询、浏览器信息、连通性测试。各步骤相互独立，某一步失败不会阻塞其他步骤。</p>
+<p class="muted">点击“开始检测”后依次执行：公网 IP、地理位置、DNS 查询、浏览器信息、连通性测试、IPLeak 出口检测。各步骤相互独立，某一步失败不会阻塞其他步骤。IPPure 纯净度检测在下方页面内加载。</p>
 <div class="row"><button class="btn primary" id="startBtn" type="button">开始检测</button><span class="muted" id="netStatus"></span></div>
 </section>
 
@@ -442,6 +442,31 @@ mark{background:rgba(118,163,255,.35);color:var(--text);border-radius:3px;paddin
 <p class="muted">对 3 个端点测延迟（fetch，mode: no-cors），超时 10 秒。</p>
 <div class="list" id="pingResult"><p class="muted">尚未检测。</p></div>
 <p class="muted" id="pingSummary"></p>
+</section>
+
+<section class="tool">
+<h2>6. IPLeak 出口检测</h2>
+<p class="muted">集成 IPLeak 的公开 JSON 接口，直接在本页显示当前出口 IP、ISP、ASN 与归属地。完整 DNS / WebRTC 泄露检测请打开 IPLeak 官网（该站禁止被嵌入其他网页）。</p>
+<div class="list" id="ipleakResult"><p class="muted">尚未检测。</p></div>
+<div class="row">
+<a class="btn" href="https://ipleak.net/" target="_blank" rel="noopener noreferrer">打开 IPLeak 完整检测</a>
+<a class="btn" href="https://ipv4.ipleak.net/" target="_blank" rel="noopener noreferrer">IPLeak IPv4</a>
+<a class="btn" href="https://ipv6.ipleak.net/" target="_blank" rel="noopener noreferrer">IPLeak IPv6</a>
+</div>
+</section>
+
+<section class="tool">
+<h2>7. IPPure 纯净度检测</h2>
+<p class="muted">集成 IPPure：点击加载后在本页内显示 IP 纯净度、风险系数、原生 / 机房 IP 等检测结果。IPPure 接口未开放跨域调用，因此使用页面内嵌方式加载。</p>
+<div class="row">
+<button class="btn primary" id="ippureLoadBtn" type="button">加载 IPPure 检测</button>
+<a class="btn" href="https://ippure.com/" target="_blank" rel="noopener noreferrer">打开 IPPure 官网</a>
+<a class="btn" href="https://ippure.com/DNS-Leak-Detect.html" target="_blank" rel="noopener noreferrer">IPPure DNS 泄露检测</a>
+<a class="btn" href="https://ippure.com/Browser-WebRTC-Leak-Detect.html" target="_blank" rel="noopener noreferrer">IPPure WebRTC 泄露检测</a>
+</div>
+<div id="ippureFrameWrap" hidden>
+<iframe id="ippureFrame" title="IPPure IP 纯净度检测" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:760px;border:1px solid var(--border,#333);border-radius:12px;background:#fff"></iframe>
+</div>
 </section>
 
 </section>
@@ -1721,9 +1746,29 @@ var avg=Math.round(ok.reduce(function(a,b){return a+b;},0)/ok.length);
 $('pingSummary').textContent='端点可达性粗略耗时：最快 '+fastest+' 毫秒 · 平均 '+avg+' 毫秒（共 '+ok.length+' 个端点可达；no-cors 无法确认 HTTP 状态）';
 });
 }
+function stepIpleak(){
+setHtml('ipleakResult','<p class="muted">正在通过 IPLeak 检测出口…</p>');
+return fetchJson('https://ipleak.net/json/').then(function(d){
+if(!d||!d.ip)throw new Error('ipleak');
+var place=[d.city_name,d.region_name,d.country_name].filter(Boolean).join('，')||'—';
+setHtml('ipleakResult',
+row('出口 IP',d.ip)+
+row('ISP',d.isp_name||'—')+
+row('ASN',d.as_number?('AS'+d.as_number):'—')+
+row('归属地',place)+
+row('时区',d.time_zone||'—')+
+row('数据来源','ipleak.net/json'));
+}).catch(function(){setHtml('ipleakResult','<p class="muted">IPLeak 接口暂时无法访问，可点击下方按钮打开 IPLeak 官网检测。</p>');});
+}
+$('ippureLoadBtn').addEventListener('click',function(){
+var wrap=$('ippureFrameWrap'),frame=$('ippureFrame');
+wrap.hidden=false;
+if(!frame.src)frame.src='https://ippure.com/';
+$('ippureLoadBtn').textContent='IPPure 已加载';
+});
 $('startBtn').addEventListener('click',function(){
 var btn=$('startBtn');btn.disabled=true;$('netStatus').textContent='检测中…';
-stepIp().then(stepGeo).then(dnsQuery).then(stepBrowser).then(stepPing).then(function(){
+stepIp().then(stepGeo).then(dnsQuery).then(stepBrowser).then(stepPing).then(stepIpleak).then(function(){
 $('netStatus').textContent='检测完成。';toast('网络检测完成');
 }).catch(function(){
 $('netStatus').textContent='检测完成（部分步骤失败）。';toast('部分步骤失败，其他步骤已完成');

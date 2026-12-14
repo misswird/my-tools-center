@@ -29,6 +29,7 @@ export function mockFetchFactory(overrides = {}) {
     if (url.includes('api.coingecko.com')) return jsonResponse({ tether: { usd: 1, eur: .92, cny: 7.2 }, 'the-open-network': { usd: 2, eur: 1.84, cny: 14.4 }, tron: { usd: .25, eur: .23, cny: 1.8 } });
     if (url.includes('api64.ipify.org') || url.includes('api6.ipify.org')) return jsonResponse({ ip: '2001:db8::1' });
     if (url.includes('api.ipify.org') || url.includes('api4.ipify.org')) return jsonResponse({ ip: '203.0.113.10' });
+    if (url.includes('ipleak.net/json')) return jsonResponse({ ip: '203.0.113.10', isp_name: 'Example ISP', as_number: 64500, country_name: 'Singapore', city_name: 'Singapore', time_zone: 'Asia/Singapore' });
     if (url.includes('ipapi.co')) return jsonResponse({ ip: '203.0.113.10', city: 'Singapore', region: 'Central', country_name: 'Singapore', org: 'Example ISP', timezone: 'Asia/Singapore' });
     if (url.includes('ipwho.is')) return jsonResponse({ success: true, ip: '203.0.113.10', city: 'Singapore', region: 'Central', country: 'Singapore', connection: { isp: 'Example ISP' }, timezone: { id: 'Asia/Singapore' } });
     if (url.includes('dns.google') || url.includes('cloudflare-dns.com')) return jsonResponse({ Status: 0, Answer: [{ name: 'example.com.', type: 1, TTL: 300, data: '93.184.216.34' }] });

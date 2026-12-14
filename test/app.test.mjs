@@ -83,6 +83,11 @@ test('network detection, geo fallback, DNS success/failure', async (t) => {
   assert.match(p.$('dnsResult').textContent, /93\.184\.216\.34/);
   assert.match(p.$('browserResult').textContent, /User Agent/);
   assert.match(p.$('pingResult').textContent, /Cloudflare/);
+  assert.match(p.$('ipleakResult').textContent, /ipleak\.net\/json/);
+  assert.match(p.$('ipleakResult').textContent, /AS64500/);
+  p.$('ippureLoadBtn').click();
+  assert.equal(p.$('ippureFrameWrap').hidden, false);
+  assert.match(p.$('ippureFrame').src, /ippure\.com/);
   assert.equal(p.$('netStatus').textContent, '检测完成。');
   p.set('dnsDomain', ''); p.$('dnsBtn').click(); await sleep(10);
   assert.match(p.$('dnsResult').textContent, /请输入/);

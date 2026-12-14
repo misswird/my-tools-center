@@ -14,7 +14,7 @@ const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);
 assert.equal(new Set(ids).size, ids.length, 'duplicate element ids');
 assert.equal(document.querySelectorAll('section.page').length, 16, 'expected 16 pages');
 assert.equal(document.querySelectorAll('#nav [data-page]').length, 16, 'expected 16 nav items');
-assert.equal(document.querySelectorAll('button').length, 110, 'static button count changed; update audit/tests');
+assert.equal(document.querySelectorAll('button').length, 111, 'static button count changed; update audit/tests');
 assert.equal(document.querySelectorAll('input').length, 70, 'input count changed; update audit/tests');
 assert.equal(document.querySelectorAll('select').length, 29, 'select count changed; update audit/tests');
 assert.equal(document.querySelectorAll('script[src]').length, 0, 'external scripts are not allowed');
