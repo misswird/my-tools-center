@@ -1,0 +1,7 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google.com; connect-src 'self' https://api.open-meteo.com https://wttr.in https://api.frankfurter.dev https://api.coingecko.com https://api.ipify.org https://api4.ipify.org https://api64.ipify.org https://api6.ipify.org https://ipapi.co https://ipwho.is https://dns.google https://cloudflare-dns.com https://www.cloudflare.com https://www.google.com https://github.com https://api.mymemory.translated.net; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

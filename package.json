@@ -1,0 +1,1 @@
+{"description":"Single-file personal tools center for Cloudflare Pages","devDependencies":{"jsdom":"^27.0.0"},"engines":{"node":">=20"},"name":"my-tools-center","private":true,"scripts":{"check":"node test/static-check.mjs","serve":"python3 -m http.server 4173 --directory public","test":"node --test test/*.test.mjs"},"version":"1.0.0"}
