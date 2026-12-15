@@ -1,6 +1,6 @@
 # My Tools Center
 
-一个可直接部署到 Cloudflare Pages 的单文件个人工具中心。它把 16 个常用工具放在同一个网页里，用左侧边栏或仪表盘卡片切换；不需要后端、数据库、构建步骤，也不需要填写 API 密钥。
+一个可直接部署到 Cloudflare Pages 的单文件个人工具中心。它把 17 个常用工具放在同一个网页里，用左侧边栏或仪表盘卡片切换；不需要后端、数据库、构建步骤，也不需要填写 API 密钥。
 
 应用主体是 `public/index.html`，HTML、CSS、JavaScript 和二维码组件都内嵌在这一个文件中。页面使用 `#currency`、`#qr` 等 hash 路由，不依赖 Cloudflare Pages 的 SPA fallback。部署时发布 `public` 目录即可。
 
@@ -296,6 +296,20 @@ npm run serve
 
 **外部 API**：只有点击翻译时把文本和语言对发送给 MyMemory 免费接口，可能限流；敏感文本不要在线翻译。其他处理本地完成。
 
+### 17. USDT 发奖速查
+
+**作用**：发 USDT 奖金前快速核对网络与地址长相，避免选错网络丢币。BEP20、ERC20、Polygon 的地址都是 0x 开头、42 个字符，长得一模一样，区别只在发的时候选哪个网络；TRC20 是 T 开头，Solana 是字母数字混合，TON 通常以 EQ 或 UQ 开头。
+
+**操作**：打开 `#usdt-payout`，按对方要求的网络对照地址长相；点复制按钮可复制给中奖者的英文句子（要 BEP20/TRC20/ERC20 地址、要带网络名的截图）。发之前最后核对：网络、地址前 6 位和后 4 位、金额。
+
+**输入**：无，纯速查与复制。
+
+**输出**：各网络地址格式说明、可复制的英文句子、发前核对清单。
+
+**保存**：不保存任何数据。
+
+**外部 API**：无，全部本地显示。
+
 ## localStorage 数据一览
 
 | 键名 | 内容 | 工具 |
@@ -353,7 +367,7 @@ npm test
 npm run check
 ```
 
-`npm test` 用 jsdom 加载真实单文件，外部 API 全部 mock，覆盖 16 页及主要按钮、输入、选择器、导航、搜索、增删改、localStorage、失败状态和安全回归。`npm run check` 检查 ID 唯一、脚本语法、控件数量、外部脚本和敏感信息。测试不真连第三方接口，测试通过不代表免费接口当时可用。
+`npm test` 用 jsdom 加载真实单文件，外部 API 全部 mock，覆盖 17 页及主要按钮、输入、选择器、导航、搜索、增删改、localStorage、失败状态和安全回归。`npm run check` 检查 ID 唯一、脚本语法、控件数量、外部脚本和敏感信息。测试不真连第三方接口，测试通过不代表免费接口当时可用。
 
 ## 部署到 Cloudflare Pages
 
@@ -440,7 +454,7 @@ Git 部署推送生产分支自动更新；直接上传重新上传 `public`；W
 │   ├── index.html          # 完整单文件应用，含内嵌 QRCodeJS
 │   └── _headers            # Pages 响应头与 CSP
 ├── test/
-│   ├── app.test.mjs        # 16 页与主要功能测试
+│   ├── app.test.mjs        # 17 页与主要功能测试
 │   ├── helpers.mjs         # jsdom 与 API mock
 │   └── static-check.mjs    # 静态与敏感信息检查
 ├── .gitignore

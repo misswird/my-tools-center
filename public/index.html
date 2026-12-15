@@ -248,6 +248,7 @@ mark{background:rgba(118,163,255,.35);color:var(--text);border-radius:3px;paddin
   <button type="button" data-page="vps-cost" onclick="showPage('vps-cost')">💻 VPS 成本</button>
   <button type="button" data-page="certs" onclick="showPage('certs')">🔒 证书到期</button>
   <button type="button" data-page="text-tools" onclick="showPage('text-tools')">📝 文本工具</button>
+  <button type="button" data-page="usdt-payout" onclick="showPage('usdt-payout')">💵 USDT 发奖速查</button>
 </nav>
 <noscript><p class="muted" style="padding:10px">请启用 JavaScript 以使用全部工具。页面：仪表盘、世界时钟、汇率计算、网络检测、二维码生成、安全工具、网络工程、计时器、开发者工具、财务记账、网址导航、全球昼夜、eSIM 管理、VPS 成本、证书到期、文本工具。</p></noscript></aside>
 <main>
@@ -295,6 +296,7 @@ mark{background:rgba(118,163,255,.35);color:var(--text);border-radius:3px;paddin
 <a class="card" data-tool="vps-cost" data-search="VPS 服务器 成本 流量 云主机 配置" href="#vps-cost" onclick="showPage('vps-cost');return false;" style="color:inherit;text-decoration:none"><div class="ico">💻</div><h3>VPS 成本</h3><p>服务器配置与月度成本估算</p></a>
 <a class="card" data-tool="certs" data-search="证书 SSL 到期 HTTPS 域名 安全" href="#certs" onclick="showPage('certs');return false;" style="color:inherit;text-decoration:none"><div class="ico">🔒</div><h3>证书到期</h3><p>SSL 证书到期提醒</p></a>
 <a class="card" data-tool="text-tools" data-search="文本 字数 转换 格式化 处理 去重" href="#text-tools" onclick="showPage('text-tools');return false;" style="color:inherit;text-decoration:none"><div class="ico">📝</div><h3>文本工具</h3><p>文本统计、转换与处理</p></a>
+<a class="card" data-tool="usdt-payout" data-search="USDT 发奖 BEP20 ERC20 TRC20 Polygon Solana TON 网络 地址" href="#usdt-payout" onclick="showPage('usdt-payout');return false;" style="color:inherit;text-decoration:none"><div class="ico">💵</div><h3>USDT 发奖速查</h3><p>各网络地址格式与发奖核对</p></a>
 </div>
 <p id="noSearch" class="muted hidden">没有找到匹配的工具。</p>
 
@@ -1112,6 +1114,39 @@ mark{background:rgba(118,163,255,.35);color:var(--text);border-radius:3px;paddin
 </div>
 
 </section>
+<section class="page" id="usdt-payout">
+<div class="tool">
+<h1>USDT 发奖速查</h1>
+<p class="desc">先认网络，再发钱。地址长得一样，网络选错也可能丢。</p>
+<div class="result">最容易错的一点：0x 地址在 BEP20、ERC20、Polygon 上长得一模一样。对方要哪个网络，你就必须选哪个网络发，不能只看地址。</div>
+</div>
+<div class="tool">
+<h2>各网络地址长相</h2>
+<ul>
+<li><strong>BEP20 / BSC / BNB Smart Chain</strong>：地址以 0x 开头，42 个字符；发奖时在钱包里选 BNB Smart Chain / BEP20。</li>
+<li><strong>ERC20 / Ethereum</strong>：地址以 0x 开头，42 个字符；发奖时选 Ethereum / ERC20，手续费通常最高。</li>
+<li><strong>Polygon</strong>：地址以 0x 开头，42 个字符；发奖时选 Polygon。</li>
+<li><strong>TRC20 / Tron</strong>：地址以 T 开头；发奖时选 Tron / TRC20。</li>
+<li><strong>Solana</strong>：地址是字母数字混合，不以 0x 或 T 开头；发奖时选 Solana。</li>
+<li><strong>TON</strong>：地址通常以 EQ 或 UQ 开头；发奖时选 TON。</li>
+</ul>
+</div>
+<div class="tool">
+<h2>直接复制给中奖者</h2>
+<div class="row"><button class="btn small" type="button" onclick="copyString('Please send your USDT BEP20 (BSC) wallet address.')">复制 BEP20 句子</button><span class="muted">Please send your USDT BEP20 (BSC) wallet address.</span></div>
+<div class="row"><button class="btn small" type="button" onclick="copyString('Please send your USDT TRC20 (Tron) wallet address.')">复制 TRC20 句子</button><span class="muted">Please send your USDT TRC20 (Tron) wallet address.</span></div>
+<div class="row"><button class="btn small" type="button" onclick="copyString('Please send your USDT ERC20 (Ethereum) wallet address.')">复制 ERC20 句子</button><span class="muted">Please send your USDT ERC20 (Ethereum) wallet address.</span></div>
+<div class="row"><button class="btn small" type="button" onclick="copyString('Please send a screenshot showing the network name as well, so I don\'t send it on the wrong network.')">复制截图句子</button><span class="muted">Please send a screenshot showing the network name as well, so I don't send it on the wrong network.</span></div>
+</div>
+<div class="tool">
+<h2>发之前最后核对</h2>
+<ul>
+<li>网络对不对</li>
+<li>地址前 6 位和后 4 位对不对</li>
+<li>金额对不对</li>
+</ul>
+</div>
+</section>
 </main>
 </div>
 <footer>MY TOOLS CENTER · 个人综合工具中心 · Cloudflare Pages · 单文件版</footer>
@@ -1221,7 +1256,8 @@ window.MTC_PAGES = [
   { href: '#esim',      page: 'esim',      label: 'eSIM 管理', icon: '📱' },
   { href: '#vps-cost',  page: 'vps-cost',  label: 'VPS 成本', icon: '💻' },
   { href: '#certs',     page: 'certs',     label: '证书到期', icon: '🔒' },
-  { href: '#text-tools', page: 'text-tools', label: '文本工具', icon: '📝' }
+  { href: '#text-tools', page: 'text-tools', label: '文本工具', icon: '📝' },
+  { href: '#usdt-payout', page: 'usdt-payout', label: 'USDT 发奖速查', icon: '💵' }
 ];
 
 
@@ -1305,7 +1341,8 @@ var TOOLS=[
 {id:'esim',name:'eSIM 管理',aliases:['esim-manager','sim'],href:'esim.html'},
 {id:'vps-cost',name:'VPS 成本',aliases:['vps','vps-calculator'],href:'vps-cost.html'},
 {id:'certs',name:'证书到期',aliases:['cert','certificates','certificate','cert-expiry','ssl'],href:'certs.html'},
-{id:'text-tools',name:'文本工具',aliases:['text','text-tools'],href:'text-tools.html'}
+{id:'text-tools',name:'文本工具',aliases:['text','text-tools'],href:'text-tools.html'},
+{id:'usdt-payout',name:'USDT 发奖速查',aliases:['usdt','bep20','trc20','erc20'],href:'usdt-payout.html'}
 ];
 function normKey(s){return String(s==null?'':s).toLowerCase().replace(/[\s_]+/g,'-');}
 function entryHref(e){if(!e)return '';if(typeof e==='string')return e;return e.href||e.url||e.path||e.file||'';}

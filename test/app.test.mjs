@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPage, sleep } from './helpers.mjs';
 
-const pages = ['index','clock','currency','network','qr','security','subnet','timer','devtools','finance','links','daynight','esim','vps-cost','certs','text-tools'];
+const pages = ['index','clock','currency','network','qr','security','subnet','timer','devtools','finance','links','daynight','esim','vps-cost','certs','text-tools','usdt-payout'];
 
 test('navigation, search, theme and dashboard widgets', async (t) => {
   const p = await loadPage(t);
